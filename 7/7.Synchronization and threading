@@ -1,0 +1,83 @@
+
+class BusReservation {
+
+    boolean seatAvailable = true;
+
+    // Without synchronization
+    void bookSeat(String customer) {
+
+        if (seatAvailable) {
+            System.out.println(customer + " is checking seat");
+
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+
+            seatAvailable = false;
+            System.out.println(customer + " booked the seat");
+        } else {
+            System.out.println(customer + " seat is not available");
+        }
+    }
+
+    // With synchronization
+    synchronized void bookSeatSync(String customer) {
+
+        if (seatAvailable) {
+            System.out.println(customer + " is checking seat");
+
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+
+            seatAvailable = false;
+            System.out.println(customer + " booked the seat");
+        } else {
+            System.out.println(customer + " seat is not available");
+        }
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        // Without synchronization
+        BusReservation bus1 = new BusReservation();
+
+        Thread t1 = new Thread(() -> bus1.bookSeat("Customer 1"));
+        Thread t2 = new Thread(() -> bus1.bookSeat("Customer 2"));
+
+        t1.start();
+        t2.start();
+
+        try {
+            t1.join();
+            t2.join();
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+
+        // With synchronization
+        System.out.println("\nWith Synchronization:");
+
+        BusReservation bus2 = new BusReservation();
+
+        Thread t3 = new Thread(() -> bus2.bookSeatSync("Customer 1"));
+        Thread t4 = new Thread(() -> bus2.bookSeatSync("Customer 2"));
+
+        t3.start();
+        t4.start();
+
+        try {
+            t3.join();
+            t4.join();
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+    }
+}
