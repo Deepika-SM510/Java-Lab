@@ -1,0 +1,112 @@
+
+import java.util.LinkedList;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        LinkedList<String> stops = new LinkedList<>();
+        Scanner sc = new Scanner(System.in);
+
+        int choice;
+        String name;
+        int position;
+
+        do {
+            System.out.println("\n--- BUS ROUTE MANAGEMENT ---");
+            System.out.println("1. Add at Beginning");
+            System.out.println("2. Add at End");
+            System.out.println("3. Add at Position");
+            System.out.println("4. Remove by Name");
+            System.out.println("5. Remove by Position");
+            System.out.println("6. Search Stop");
+            System.out.println("7. Display Route");
+            System.out.println("8. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter stop name: ");
+                    name = sc.nextLine();
+                    stops.addFirst(name);
+                    System.out.println("Stop added at beginning.");
+                    break;
+
+                case 2:
+                    System.out.print("Enter stop name: ");
+                    name = sc.nextLine();
+                    stops.addLast(name);
+                    System.out.println("Stop added at end.");
+                    break;
+
+                case 3:
+                    System.out.print("Enter position: ");
+                    position = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter stop name: ");
+                    name = sc.nextLine();
+
+                    if (position >= 0 && position <= stops.size()) {
+                        stops.add(position, name);
+                        System.out.println("Stop added successfully.");
+                    } else {
+                        System.out.println("Invalid position.");
+                    }
+                    break;
+
+                case 4:
+                    System.out.print("Enter stop name to remove: ");
+                    name = sc.nextLine();
+
+                    if (stops.remove(name)) {
+                        System.out.println("Stop deleted successfully.");
+                    } else {
+                        System.out.println("Bus stop not found.");
+                    }
+                    break;
+
+                case 5:
+                    System.out.print("Enter position to remove: ");
+                    position = sc.nextInt();
+
+                    if (position >= 0 && position < stops.size()) {
+                        stops.remove(position);
+                        System.out.println("Stop deleted successfully.");
+                    } else {
+                        System.out.println("Invalid position.");
+                    }
+                    break;
+
+                case 6:
+                    System.out.print("Enter stop name to search: ");
+                    name = sc.nextLine();
+
+                    if (stops.contains(name)) {
+                        System.out.println("Bus stop found.");
+                    } else {
+                        System.out.println("Bus stop not found.");
+                    }
+                    break;
+
+                case 7:
+                    System.out.println("Bus Route: " + stops);
+                    break;
+
+                case 8:
+                    System.out.println("Exiting program.");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 8);
+
+        sc.close();
+    }
+}
