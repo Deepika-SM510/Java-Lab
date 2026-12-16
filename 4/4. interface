@@ -1,0 +1,70 @@
+import java.util.Scanner;
+interface ParkingCharge {
+double calculateCharge(); void
+displayParkingDetails();
+}
+class VehicleParking {
+ String vehicleNumber, vehicleType;
+int parkingHours;
+
+ VehicleParking(String no, String type, int hours) {
+vehicleNumber = no; vehicleType = type;
+VehicleParking(String no, String type, int hours) {
+vehicleNumber = no; vehicleType = type;
+parkingHours = hours;
+ }
+}
+class TwoWheeler extends VehicleParking implements ParkingCharge {
+TwoWheeler(String no, int hours) { super(no, "Two Wheeler",
+hours);
+ }
+ public double calculateCharge() { if
+(parkingHours <= 2) return
+parkingHours * 20; else return
+40 + (parkingHours - 2) * 10;
+ }
+ public void displayParkingDetails() {
+ System.out.println("Vehicle Number: " + vehicleNumber);
+ System.out.println("Vehicle Type: " + vehicleType);
+ System.out.println("Parking Hours: " + parkingHours);
+ System.out.println("Parking Charge: Rs. " + calculateCharge());
+ }
+}
+class FourWheeler extends VehicleParking implements ParkingCharge {
+FourWheeler(String no, int hours) { super(no, "Four Wheeler",
+hours);
+ }
+ public double calculateCharge() { if
+(parkingHours <= 2) return ;
+parkingHours * 50; else return
+100 + (parkingHours - 2) * 30;
+ }
+ public void displayParkingDetails() {
+ System.out.println("Vehicle Number: " + vehicleNumber);
+ System.out.println("Vehicle Type: " + vehicleType);
+ System.out.println("Parking Hours: " + parkingHours);
+ System.out.println("Parking Charge: Rs. " + calculateCharge());
+ }
+}
+public class ParkingDemo { public static
+void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+ System.out.print("Enter Two Wheeler Number: ");
+ String n1 = sc.nextLine();
+ System.out.print("Enter Parking Hours: ");
+int h1 = sc.nextInt();
+ System.out.print("\nEnter Four Wheeler Number: ");
+sc.nextLine();
+ String n2 = sc.nextLine();
+ System.out.print("Enter Parking Hours: ");
+int h2 = sc.nextInt();
+ ParkingCharge p;
+ p = new TwoWheeler(n1, h1);
+ System.out.println("\n--- Two Wheeler Details ---");
+p.displayParkingDetails();
+ p = new FourWheeler(n2, h2);
+ System.out.println("\n--- Four Wheeler Details ---");
+p.displayParkingDetails();
+ sc.close();
+ }
+}
