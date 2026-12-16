@@ -1,0 +1,18 @@
+import java.util.Scanner; class
+Student {
+ String USN, Name;
+ void accept() {
+ Scanner sc = new Scanner(System.in);
+ System.out.print("Enter USN: ");
+ USN = sc.nextLine();
+ System.out.print("Enter Name: ");
+ Name = sc.nextLine();
+ }
+ void display() {
+ System.out.println("USN: " + USN);
+ System.out.println("Name: " + Name);
+ }
+} class Main
+{
+ public static void main(String[] args) {
+ Student s1 = ne
