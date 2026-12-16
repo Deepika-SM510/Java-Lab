@@ -1,0 +1,43 @@
+import java.util.Scanner; abstract
+class EnergySource { int
+source_id; String
+source_name; double
+energy_generated;
+ EnergySource(int id, String name, double energy) {
+source_id = id; source_name = name;
+energy_generated = energy;
+ }
+ abstract double calculateEfficiency();
+void display() {
+ System.out.println("Source ID: " + source_id);
+ System.out.println("Source Name: " + source_name);
+ System.out.println("Energy Generated: " + energy_generated + " kW");
+ System.out.println("Efficiency: " + calculateEfficiency() + "%");
+ }
+}
+class Solar extends EnergySource {
+Solar(int id, String name, double energy) {
+super(id, name, energy);
+ }
+ double calculateEfficiency() { return
+(energy_generated / 5000) * 100;
+ }
+}
+class Wind extends EnergySource {
+Wind(int id, String name, double energy) {
+super(id, name, energy);
+ }
+ double calculateEfficiency() { return
+(energy_generated / 8000) * 100;
+ }
+
+
+
+
+7
+} public class Main2
+{
+ public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+System.out.print("Enter Solar Source ID: ");
+int id1 = sc.nex
